@@ -1,7 +1,7 @@
 ---
 id: switch
 name: Switch
-version: 0.1.0
+version: 0.1.1
 format: 2
 lifecycle: backlog
 tier: core
@@ -39,25 +39,26 @@ Turns one setting on or off, and the change applies straight away, with no Save 
 * Choices submitted with a form, and lists of options to tick: Checkbox.
 * Picking one option from several: Radio (planned).
 * Triggering an action: Button.
+* Turning a toolbar mode on or off, such as bold: Toggle button (planned).
 
 ## Anatomy
 
 * **Track**: the bar the thumb moves along. Its fill shows the value.
 * **Thumb**: the round handle, at one end of the track.
-* **Thumb icon**: the mark on the thumb, a tick when on and a cross when off.
+* **Thumb icon**: the mark on the thumb: a tick when on, a cross when off, a spinner while loading.
 * **Label**: the text naming the setting.
 
 ## Functional requirements
 
 * F1: Switch has two values, off and on. There is no mixed value.
 * F2: Activating the track or the label toggles the value.
-* F3: The new value applies when it's toggled, with no separate submit.
+* F3: Switch reports the new value as soon as it's toggled, with no separate submit.
 * F4: The thumb sits at the start of the track when off and at the end when on.
-* F5: The thumb icon is a tick when on and a cross when off.
+* F5: Outside loading, the thumb icon is a tick when on and a cross when off.
 * F6: The consumer can't hide or swap the thumb icon.
 * F7: The label is always visible.
 * F8: The label sits before the track.
-* [open] F9: A long label wraps onto more lines, and the track lines up with the label's first line.
+* F9: A long label wraps onto more lines, and the track lines up with the label's first line.
 * F10: Switch has one size.
 
 ## States
@@ -66,19 +67,18 @@ Turns one setting on or off, and the change applies straight away, with no Save 
 * S2: Default: at rest.
 * S3: Hover: the pointer is over the track or the label.
 * S4: Pressed: the track or the label is being activated.
-* S5: Focus: the focus ring surrounds the track.
+* S5: Focus: the focus indicator surrounds the track, not the label.
 * S6: Disabled: Switch can't be toggled.
 * S7: Loading: the consumer is saving the new value.
-* [review] S8: Loading looks different from every other state, whether off or on.
+* S8: While loading, the thumb icon is a spinner, whether off or on.
 
 ## Behaviour
 
 * B1: On activation, the thumb moves to its new position before any save finishes.
 * B2: While loading, activating Switch doesn't change the value.
-* B3: When the save succeeds, Switch leaves loading and keeps the new value.
-* B4: When the save fails, Switch goes back to its previous value and leaves loading.
-* B5: On toggle, the thumb slides along the track. The track fill and thumb icon change during the slide.
-* B6: Under reduced motion, the thumb jumps to its end position, and the track fill and thumb icon change at once.
+* B3: On toggle, the thumb slides along the track. The track fill and thumb icon change during the slide.
+* B4: Under reduced motion, the thumb jumps to its end position, and the track fill and thumb icon change at once.
+* B5: Under reduced motion, the thumb icon keeps spinning while loading.
 
 ## Content
 
@@ -88,8 +88,10 @@ Switch owns no copy. The label's text is the consumer's.
 
 * A1: Switch is exposed with `role="switch"` and `aria-checked` set to `true` when on and `false` when off.
 * A2: The thumb icon is decorative and hidden from assistive technology. The value comes from `aria-checked`.
-* A3: Entering or leaving loading, including a failed save sending Switch back, never moves focus. The person can still move focus away themselves.
+* A3: Entering or leaving loading never moves focus.
 * A4: Switch announces nothing when a save fails. The consumer's error message, in a live region the consumer owns, carries the failure.
+* A5: While loading, Switch stays in the Tab order.
+* A6: When disabled, Switch is not in the Tab order.
 
 ## Integration
 
@@ -112,15 +114,18 @@ Switch owns no copy. The label's text is the consumer's.
 * Label on either side, as a prop: it mixes alignments in one list.
 * Hidden label: Switch must name itself, not rely on its surroundings.
 * Holding the thumb still until the save succeeds: it feels sluggish, and the click looks ignored.
+* Switch setting its own value back after a failed save: it doesn't run the save, so the consumer owns the value.
+* Dragging the thumb: clicking or tapping is enough, and drag adds release and cancel cases.
+* Disabled Switch in the Tab order: a stop that does nothing.
 * No motion: people lose the cue that the switch reacted.
 * Fading the thumb under reduced motion: still motion, and more to build than a jump.
+* Stopping the spinner under reduced motion: a still spinner looks frozen, and it's the only sign of a save in progress.
 
 ## Open questions
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| What does loading look like, given the thumb already carries an icon? | Designer | Before the Switch states are designed | Open |
-| Do the thumb and thumb icon reuse the `control` Component tokens, or does Switch need its own? `control` ink is described as a checkbox's tick and dash today | Designer | Before binding tokens in Figma | Open |
+| Switch uses the `control` Component set by default. Does the thumb fill need a new element, since the set has only background, ink and border? Check first whether `control` exists yet | Designer | Before binding tokens in Figma | Open |
 
 ## Notes
 
@@ -136,9 +141,11 @@ Switch owns no copy. The label's text is the consumer's.
 ## Design decisions
 
 * 2026-12-04: Thumb icon always shown (F5, F6): it gives on and off a shape cue, not just colour.
-* 2026-12-04: Label before the track (F8), unlike Checkbox: switches line up at the end of settings rows.
-* 2026-12-04: The thumb moves on activation and goes back if the save fails (B1, B4): it feels instant.
+* 2026-12-04: Label before the track (F8): switches line up at the end of settings rows.
+* 2026-12-04: Long labels wrap, with the track on the first line (F9): truncating would hide part of the setting's name.
+* 2026-12-04: Loading swaps the thumb icon for a spinner (S8): the status shows where the value does, with no extra part.
 * 2026-12-04: Category `forms`, not `actions`: Switch collects a value, and sits beside Checkbox in the library.
+* 2026-12-04: Loading stays focusable (A5): focus isn't lost mid-save.
 
 ---
 
@@ -161,15 +168,15 @@ Switch owns no copy. The label's text is the consumer's.
 * The choice waits for a form's Save or Submit: use Checkbox.
 * Picking one of several options: use Radio (planned).
 * Starting an action: use Button.
+* Turning a toolbar mode on or off, such as bold: use Toggle button (planned).
 
 **Patterns:**
 
-* Settings lists: labels at the start, switches lined up at the end.
+* Settings lists: labels at the start, switches lined up at the end (F8).
 
 **Content:**
 
 ## Gotchas
 
-* A failed save sends Switch back to its old value without saying why. Show your own error message, such as a toast (B4, A4).
-
----
+* A failed save doesn't send Switch back on its own. Set the value back, end loading, and show your own error message, such as a toast (A4).
+* When the save succeeds, end loading and keep the new value.
