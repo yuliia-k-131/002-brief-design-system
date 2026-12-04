@@ -126,6 +126,15 @@ Each rule, and the question it raises for every new component.
 - **Icon and label rows centre on the cross axis.**
 - **Interactive targets are at least 24×24** (`docs/design/accessibility.md`).
 
+## About the designer
+
+- **Role:** product designer with some design system experience. Explain workflow terms; skip
+  design basics.
+- **Platforms:** web. CRDs list `web` as the platform.
+- **First component:** Switch (`tier: core`, `composition: basic`).
+- **How to challenge:** direct and brisk. Short questions, a clear recommendation, push back when
+  a reason is weak. Still ask for the reason behind every decision.
+
 ---
 
 # Part 2 · Working in Figma
