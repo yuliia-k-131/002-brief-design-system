@@ -1,9 +1,9 @@
 ---
 id: switch
 name: Switch
-version: 0.1.1
+version: 0.1.2
 format: 2
-lifecycle: backlog
+lifecycle: active
 tier: core
 composition: basic
 category: forms
@@ -12,12 +12,12 @@ status:
   design_specs: not_started
   implementation: not_started
   docs_guidance: in_progress
-figma:
+figma: https://www.figma.com/design/zXsTBz7D3EBgLKnAzLB05S/CRD-DS-workflow-starter--Copy-?node-id=2042-598
 docs_site:
 related_crds:
   dependency: []
   precedent: []
-last_updated: 2026-12-04
+last_updated: 2026-12-19
 ---
 
 # CRD: Switch
@@ -119,13 +119,15 @@ Switch owns no copy. The label's text is the consumer's.
 * Disabled Switch in the Tab order: a stop that does nothing.
 * No motion: people lose the cue that the switch reacted.
 * Fading the thumb under reduced motion: still motion, and more to build than a jump.
+* Reusing the clock icon for loading: it reads as scheduled, not saving.
+* The concept's larger label and wider label gap: they break with Checkbox.
 * Stopping the spinner under reduced motion: a still spinner looks frozen, and it's the only sign of a save in progress.
 
 ## Open questions
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| Switch uses the `control` Component set by default. Does the thumb fill need a new element, since the set has only background, ink and border? Check first whether `control` exists yet | Designer | Before binding tokens in Figma | Open |
+| Which off-track and thumb colours keep the thumb visible against the track, in Light and Dark? | Designer | Before design specs are marked complete | Open |
 
 ## Notes
 
@@ -137,6 +139,9 @@ Switch owns no copy. The label's text is the consumer's.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| value | Variant | off | off, on | |
+| state | Variant | default | default, hover, pressed, focus, disabled, loading | |
+| Label | Text | Switch label | | |
 
 ## Design decisions
 
@@ -146,6 +151,8 @@ Switch owns no copy. The label's text is the consumer's.
 * 2026-12-04: Loading swaps the thumb icon for a spinner (S8): the status shows where the value does, with no extra part.
 * 2026-12-04: Category `forms`, not `actions`: Switch collects a value, and sits beside Checkbox in the library.
 * 2026-12-04: Loading stays focusable (A5): focus isn't lost mid-save.
+* 2026-12-04: Loading uses a new library spinner icon (S8): other components can reuse it.
+* 2026-12-04: Label text and its gap to the track match Checkbox: form controls read as one family.
 
 ---
 
@@ -175,6 +182,8 @@ Switch owns no copy. The label's text is the consumer's.
 * Settings lists: labels at the start, switches lined up at the end (F8).
 
 **Content:**
+
+* Name the setting, such as "Wi-Fi", not the action, such as "Turn on Wi-Fi".
 
 ## Gotchas
 
