@@ -1,7 +1,7 @@
 ---
 id: switch
 name: Switch
-version: 0.1.2
+version: 0.1.3
 format: 2
 lifecycle: active
 tier: core
@@ -9,7 +9,7 @@ composition: basic
 category: forms
 status:
   requirements: in_progress
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
 figma: https://www.figma.com/design/zXsTBz7D3EBgLKnAzLB05S/CRD-DS-workflow-starter--Copy-?node-id=2042-598
@@ -45,7 +45,7 @@ Turns one setting on or off, and the change applies straight away, with no Save 
 
 * **Track**: the bar the thumb moves along. Its fill shows the value.
 * **Thumb**: the round handle, at one end of the track.
-* **Thumb icon**: the mark on the thumb: a tick when on, a cross when off, a spinner while loading.
+* **Thumb icon**: the mark on the thumb: a tick when on, a spinner while loading. None when off.
 * **Label**: the text naming the setting.
 
 ## Functional requirements
@@ -54,7 +54,7 @@ Turns one setting on or off, and the change applies straight away, with no Save 
 * F2: Activating the track or the label toggles the value.
 * F3: Switch reports the new value as soon as it's toggled, with no separate submit.
 * F4: The thumb sits at the start of the track when off and at the end when on.
-* F5: Outside loading, the thumb icon is a tick when on and a cross when off.
+* F5: Outside loading, the thumb icon is a tick when on, and there is none when off.
 * F6: The consumer can't hide or swap the thumb icon.
 * F7: The label is always visible.
 * F8: The label sits before the track.
@@ -109,7 +109,8 @@ Switch owns no copy. The label's text is the consumer's.
 * Read-only state: no need identified.
 * Description part: supporting text belongs to whatever surrounds the switch.
 * Link in the label: a link inside a control that applies straight away is easy to mis-tap.
-* Thumb icon only when on, or optional: off would rely on colour and position, and optional icons mix on one page.
+* Cross on the off thumb: the solid thumb already marks off, and a mark on grey adds clutter.
+* Optional thumb icon: optional icons mix on one page.
 * Label after the track: people should read the setting before reaching it.
 * Label on either side, as a prop: it mixes alignments in one list.
 * Hidden label: Switch must name itself, not rely on its surroundings.
@@ -127,7 +128,6 @@ Switch owns no copy. The label's text is the consumer's.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| Which off-track and thumb colours keep the thumb visible against the track, in Light and Dark? | Designer | Before design specs are marked complete | Open |
 
 ## Notes
 
@@ -145,7 +145,8 @@ Switch owns no copy. The label's text is the consumer's.
 
 ## Design decisions
 
-* 2026-12-04: Thumb icon always shown (F5, F6): it gives on and off a shape cue, not just colour.
+* 2026-12-19: Solid off thumb, no icon (F5): it stands out on the off track in Light and Dark, and tick versus no tick still gives a shape cue.
+* 2026-12-19: Off-thumb colours are Component tokens, like the on thumb's: a control carries too many states for Semantic.
 * 2026-12-04: Label before the track (F8): switches line up at the end of settings rows.
 * 2026-12-04: Long labels wrap, with the track on the first line (F9): truncating would hide part of the setting's name.
 * 2026-12-04: Loading swaps the thumb icon for a spinner (S8): the status shows where the value does, with no extra part.
